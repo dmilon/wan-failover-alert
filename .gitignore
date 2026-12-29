@@ -1,0 +1,17 @@
+# Safety net: everything is ignored unless it is listed here by name.
+/*
+!/.gitignore
+!/.githooks/
+/.githooks/*
+!/.githooks/pre-commit
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/tests.yml
+!/tests/
+/tests/*
+!/tests/test_wan_failover_alert.py
+!/LICENSE
+!/README.md
+!/wan_failover_alert.py
