@@ -44,7 +44,7 @@ If both connections use the same provider, this method cannot tell them apart.
 
 ## Installation
 
-```
+```bash
 git clone https://github.com/dmilon/wan-failover-alert.git
 cd wan-failover-alert
 ```
@@ -55,7 +55,7 @@ Keep the folder where it is after setup: the background service runs from it.
 
 Run this from the project folder, while connected to your home network:
 
-```
+```bash
 python3 wan_failover_alert.py setup
 ```
 
@@ -69,7 +69,7 @@ It asks simple questions, one at a time:
 
 To try the questions first, without saving, sending or starting anything:
 
-```
+```bash
 python3 wan_failover_alert.py setup --dry-run
 ```
 
@@ -94,27 +94,27 @@ A device that stays on at home misses fewer outages than a laptop. Run `setup` o
 over SSH, with your normal user. By default, the service only runs while that user is
 logged in. To run it from boot without a login:
 
-```
+```bash
 sudo loginctl enable-linger "$USER"
 ```
 
 ### Check, update, remove
 
-```
+```bash
 systemctl --user status wan-failover-alert
 tail -f ~/.local/state/wan-failover-alert/monitor.log
 ```
 
 To update, from the project folder:
 
-```
+```bash
 git pull
 systemctl --user restart wan-failover-alert
 ```
 
 To remove the service:
 
-```
+```bash
 systemctl --user disable --now wan-failover-alert
 rm ~/.config/systemd/user/wan-failover-alert.service
 ```
@@ -174,7 +174,7 @@ send nothing.
 A commit check refuses personal data and credentials. It needs
 [gitleaks](https://github.com/gitleaks/gitleaks). Turn it on once per clone:
 
-```
+```bash
 git config core.hooksPath .githooks
 ```
 
