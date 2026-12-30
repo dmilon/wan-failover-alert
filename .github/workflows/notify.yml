@@ -1,0 +1,25 @@
+name: Notify
+
+on:
+  watch:
+    types: [started] # GitHub's name for a new star
+  fork:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Send a push notification with ntfy
+        env:
+          ACTOR: ${{ github.actor }}
+          ACTION: ${{ github.event_name == 'fork' && 'forked' || 'starred' }}
+          REPO: ${{ github.repository }}
+          URL: ${{ github.server_url }}/${{ github.actor }}
+          TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl -fsS --retry 5 --retry-all-errors -o /dev/null \
+            -H "Click: $URL" \
+            -d "$ACTOR $ACTION $REPO" \
+            "https://ntfy.sh/${TOPIC:?The NTFY_TOPIC secret is not set}"
